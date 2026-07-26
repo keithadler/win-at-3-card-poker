@@ -745,6 +745,12 @@ for _up in (12, 13, 14):
     check("dealer qualifies showing a %s" % threecard.RANKS[_up],
           _qual_given(_up), 1)
 
+# Chapter 43's trial hour: one hour is forty hands, and the ruin odds for a
+# first outing are seeded simulations like every ruin figure in the book
+for _units, _want in [(10, "36.7"), (15, "16.6"), (20, "6.1")]:
+    check("trial hour ruin, %d units" % _units,
+          _var.ruin_simulated(_units, hands=40), pct(_want), pct("0.3"))
+
 # Chapter 36's answer to the rail: players you cannot see are nobody at all.
 # For every dealer hand, the number of neighbour hands that can be dealt
 # around it must be C(46,3) = 15,180 EXACTLY - one differing count anywhere
