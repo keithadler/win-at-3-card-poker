@@ -110,6 +110,8 @@ check("with no qualifier, wins minus losses", _W - _L, 0)
 print("\nCHAPTER 22 - Why This Game Gets You")
 check("playing every hand costs", -GAME["ev_always_play"], pct("7.6538"), pct("0.0001"))
 check("correct strategy costs", GAME["house_edge"], pct("3.3730"), pct("0.0001"))
+# the glossary quotes the same fact upside down as a return-to-player
+check("RTP of the base game", 1 - GAME["house_edge"], pct("96.627"), pct("0.0005"))
 
 # ---------------------------------------------------------------------------
 print("\nCHAPTER 23 - The Only Decision You Make")
