@@ -297,42 +297,28 @@ def _sampler(outcomes, rng):
     return draw
 
 
-def session_shape(hands, outcomes=None, trials=40000, seed=20260725):
+def session_shape(hands, outcomes=None, trials=TRIALS, seed=SEED):
     """
-    How a correctly played session of this length actually turns out.
-
-    Chapter 40 is built on this, and on the fact that an hour of play finishes
-    ahead more than two times in five while a year of weekends finishes ahead
-    seven times in a hundred - with the edge unchanged throughout.
+    Dict view of session_simulated(), kept because callers use both names.
+    Same de-duplication story as ruin_by_simulation() below.
     """
-    import random
-    import statistics
-    rng = random.Random(seed)
-    draw = _sampler(outcomes or ante_play_outcomes(), rng)
-    res = [sum(draw() for _ in range(hands)) for _ in range(trials)]
-    return dict(ahead=sum(1 for r in res if r > 0) / trials,
-                mean=statistics.mean(res),
-                sd=statistics.pstdev(res))
+    ahead, mean, sd = session_simulated(hands, outcomes, trials, seed)
+    return dict(ahead=ahead, mean=mean, sd=sd)
 
 
-def ruin_by_simulation(units, hands, outcomes=None, trials=20000, seed=20260725):
+def ruin_by_simulation(units, hands, outcomes=None, trials=TRIALS, seed=SEED):
     """
-    Chance of running out inside a session of this length, bankroll measured in
-    betting units. This is the honest version of risk_of_ruin() above, which
-    uses a normal approximation the per-hand distribution does not deserve.
+    Alias of ruin_simulated(), kept because callers use both names.
+
+    It used to be a second COPY of the same loop with trials=20,000 where
+    ruin_simulated uses 40,000 - same seed, same algorithm, answers that
+    differ in the last decimal. The appendix generator called this one and
+    the test suite pinned the other, so the book briefly printed a table
+    (73.8%) that the published reference code did not reproduce (73.9%).
+    Two implementations of one figure inside a single FILE is the disease
+    this whole repository exists to prevent. One loop now; two names.
     """
-    import random
-    rng = random.Random(seed)
-    draw = _sampler(outcomes or ante_play_outcomes(), rng)
-    bust = 0
-    for _ in range(trials):
-        bank = float(units)
-        for _ in range(hands):
-            bank += draw()
-            if bank <= 0:
-                bust += 1
-                break
-    return bust / trials
+    return ruin_simulated(units, hands, outcomes, trials, seed)
 
 
 def two_spot_correlation(trials=200000, seed=20260725):

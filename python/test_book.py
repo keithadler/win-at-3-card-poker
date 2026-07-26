@@ -261,6 +261,12 @@ else:
                 threecard.RANKS[up], threecard.pretty(p[0]), want)
         print("  ok    showing %s: worst hand played is %s" % (threecard.RANKS[up], want))
         PASSED += 1
+    # The pair count is asserted so the number printed in Appendix B and H
+    # cannot go stale. It went stale once: 9,633 (741 x 13, the broken rank-only
+    # invariant) survived in print long after the solver was fixed to produce
+    # 22,815 (1,755 x 13) - found by an outside reader, not by this suite.
+    pairs = sum(len(tables[up]["rows"]) for up in range(2, 15))
+    check("hand/upcard pairs the solver produces", pairs, 22815)
     bad = sum(1 for up in range(2, 15) for key, w, ev in tables[up]["rows"]
               if upcard.simple_rule(up, key) != (ev > threecard.EV_FOLD))
     check("Chapter 28's printed rule disagrees with the solve on", bad, 0)
@@ -703,6 +709,25 @@ else:
     print("        flat mean %.0f vs %.0f predicted by the house edge"
           % (_flat["mean"], _expect))
     PASSED += 1
+
+# Appendix B's qualify-given-upcard column - printed exactly since the
+# generator stopped flattening it to "about 60%". Suit-symmetric, so one
+# fixed card of the rank against C(51,2) = 1,275 completions is the whole
+# space. The 2/J and 3/T symmetry is real, not a copy-paste.
+from itertools import combinations as _combs
+def _qual_given(up):
+    c0 = (up - 2) * 4
+    rest = [c for c in threecard.DECK if c != c0]
+    q = sum(1 for a, b in _combs(rest, 2)
+            if threecard.eval3(c0, a, b) >= threecard.QUALIFY)
+    return Fraction(q, 1275)
+for _up, _want in [(2, "58.82"), (3, "60.00"), (4, "61.18"), (9, "61.18"),
+                   (10, "60.00"), (11, "58.82")]:
+    check("dealer qualifies showing a %s" % threecard.RANKS[_up],
+          _qual_given(_up), pct(_want), pct("0.005"))
+for _up in (12, 13, 14):
+    check("dealer qualifies showing a %s" % threecard.RANKS[_up],
+          _qual_given(_up), 1)
 
 # Chapter 37, the 10-high qualification rate
 check("10 high, dealer qualifies", _sweep["10 high"]["qualifies"],

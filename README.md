@@ -225,7 +225,7 @@ It has already earned its place twice.
 that against an exposed queen, king or ace you should play any pair or better,
 play if your top card beats his, and play a matching top card with a nine or
 better. `upcard.simple_rule()` is that sentence written as code, and the test
-runs it against all 9,633 hand/upcard pairs the solver produces. It agrees on
+runs it against all 22,815 hand/upcard pairs the solver produces. It agrees on
 every one. Had the printed rule been an approximation, this would say so.
 
 **And the exposed-card solve was wrong the first time.** Suit-isomorphic class
