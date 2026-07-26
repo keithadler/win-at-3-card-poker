@@ -280,8 +280,8 @@ else:
     check("Chapter 28's printed rule disagrees with the solve on", bad, 0)
 
     # The overall cost of the exposed-card game, weighted by how often each
-    # upcard actually appears. This is the 1.874% the chapter quotes, and the
-    # comparison is against a blind game with NO ante bonus (8.713%), because
+    # upcard actually appears. This is the 1.802% the chapter quotes, and the
+    # comparison is against a blind game with NO ante bonus (8.658%), because
     # the rooms that expose a card are the rooms that do not pay a bonus.
     num, den = Fraction(0), 0
     for up in range(2, 15):
@@ -755,6 +755,16 @@ _ok, _got, _want = _rem.unseen_players(sample=None if not FAST else 60)
 assert _ok and _got == 15180, (_ok, _got)
 check("neighbour hands around any dealer hand", _got, 15180)
 if FAST: print("        (sampled in fast mode; the slow run checks all 18,424)")
+
+# Chapter 32's colour table: the qualify rate given only the COLOUR of an
+# exposed card equals the unconditional rate exactly - colour is independent
+# of rank. The book briefly printed 58.8235% here, which is the qualify rate
+# given a DEUCE: the proof function took the first card of each colour, the
+# deuce both times, and proved the wrong theorem. Another figure the numeric
+# matcher could not flag, because 58.8235 is also the true qualify-given-2.
+_col = _rem.colour_is_worthless()
+check("dealer qualifies, red card glimpsed", _col["red"], Fraction(15380, 22100), Fraction(1, 10**9))
+check("dealer qualifies, black card glimpsed", _col["black"], Fraction(15380, 22100), Fraction(1, 10**9))
 
 # Chapter 37, the 10-high qualification rate
 check("10 high, dealer qualifies", _sweep["10 high"]["qualifies"],

@@ -126,13 +126,18 @@ def colour_is_worthless():
     """
     out = {}
     for label, suits in (("red", (1, 2)), ("black", (0, 3))):
-        shown = next(c for c in DECK if c % 4 in suits)
-        rest = [c for c in DECK if c != shown]
+        # Average over EVERY card of the colour. The first version took only
+        # the first card of each colour - the deuce, both times - and so proved
+        # that the red deuce equals the black deuce, which is true and not the
+        # theorem. The exposed card, given only its colour, is uniform over all
+        # twenty-six of that colour.
         q = n = 0
-        for a, b in combinations(rest, 2):
-            n += 1
-            if eval3(shown, a, b) >= QUALIFY:
-                q += 1
+        for shown in (c for c in DECK if c % 4 in suits):
+            rest = [c for c in DECK if c != shown]
+            for a, b in combinations(rest, 2):
+                n += 1
+                if eval3(shown, a, b) >= QUALIFY:
+                    q += 1
         out[label] = Fraction(q, n)
     return out
 
