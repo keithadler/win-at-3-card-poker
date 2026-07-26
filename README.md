@@ -270,11 +270,12 @@ equivalent.
 
 ## Trademarks
 
-Three Card Poker(R) is a registered trademark of its owner. Pair Plus(R) and 6
-Card Bonus are marks used by their respective owners. This repository and the
-book it belongs to are independent work: **not affiliated with, endorsed by,
-sponsored by or licensed by** the owners of those marks, or by any casino. Those
-names appear here only to describe the game the arithmetic is about.
+Three Card Poker(R) (U.S. Reg. No. 4,109,825) and Pair Plus(R) (U.S. Reg. No.
+4,478,465) are registered trademarks of Light & Wonder, Inc. This repository
+and the book it belongs to are independent work: not affiliated with, endorsed
+by, sponsored by or licensed by Light & Wonder, Inc. or by any casino. The
+marks appear here only to name the game whose mathematics this code computes,
+and the mathematics belongs to nobody.
 
 ## Contributing
 
