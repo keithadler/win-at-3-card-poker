@@ -11,7 +11,7 @@
  
   ---------------------------------------------------------------------
   Part of the reference implementation for WIN AT 3 CARD POKER by Keith
-  Adler. Book, free Simulator and errata: https://winat3cardpoker.com
+  Adler. Book, free Simulator and errata: https://winat3card.com
   MIT licence. See README.md for what this does and does not prove.
 */
 import { eval3, eval6, combinations, DECK, RANK, SUIT, CAT3, QUALIFY, RANK_CH } from './deck.mjs';

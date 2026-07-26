@@ -1,7 +1,7 @@
 # The reference implementation
 
 **Win at 3 Card Poker** by Keith Adler
-**Book, free Simulator and errata: https://winat3cardpoker.com**
+**Book, free Simulator and errata: https://winat3card.com**
 MIT licensed - see `LICENSE`.
 
 Every figure in *Win at 3 Card Poker* is produced by counting, not by simulation.

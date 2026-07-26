@@ -15,7 +15,7 @@ Run both from the research/ directory, not from the repository root:
 ---------------------------------------------------------------------------
 Part of the reference implementation for WIN AT 3 CARD POKER by Keith Adler.
 
-    The book, the free Simulator and any errata:  https://winat3cardpoker.com
+    The book, the free Simulator and any errata:  https://winat3card.com
     This code, and what it does and does not prove:  see README.md
 
 Published under the MIT licence so the arithmetic can be checked rather than

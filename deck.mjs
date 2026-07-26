@@ -15,7 +15,7 @@
  
   ---------------------------------------------------------------------
   Part of the reference implementation for WIN AT 3 CARD POKER by Keith
-  Adler. Book, free Simulator and errata: https://winat3cardpoker.com
+  Adler. Book, free Simulator and errata: https://winat3card.com
   MIT licence. See README.md for what this does and does not prove.
 */
 
