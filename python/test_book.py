@@ -112,6 +112,12 @@ check("playing every hand costs", -GAME["ev_always_play"], pct("7.6538"), pct("0
 check("correct strategy costs", GAME["house_edge"], pct("3.3730"), pct("0.0001"))
 # the glossary quotes the same fact upside down as a return-to-player
 check("RTP of the base game", 1 - GAME["house_edge"], pct("96.627"), pct("0.0005"))
+# the site's numbers page pairs "are a pair or better" with its complement;
+# it briefly printed 16.94% (a plain pair exactly) against 74.39%, which do
+# not even sum to one hundred - the sweep that caught it reads the SITE's
+# figures against this file, so both shares are pinned here
+check("pair or better, dealt", Fraction(5660, 22100), pct("25.61"), pct("0.005"))
+check("no pair at all, dealt", Fraction(16440, 22100), pct("74.39"), pct("0.005"))
 
 # ---------------------------------------------------------------------------
 print("\nCHAPTER 23 - The Only Decision You Make")
