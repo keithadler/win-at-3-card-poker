@@ -1,7 +1,8 @@
 """
 variance.py - Standard deviation and risk of ruin for every wager.
 
-    Chapters 41, 43, 45 - Standard Deviation / Bankroll / Dividing Your Money
+    Chapters 38, 41, 43, 45 - The Martingale / Standard Deviation / Bankroll /
+                              Dividing Your Money
     Appendix D - Variance, Standard Deviation and Risk of Ruin
     PROVEN ENUMERATION
 
