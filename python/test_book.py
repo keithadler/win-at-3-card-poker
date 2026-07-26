@@ -592,6 +592,14 @@ check("dealer MISSES this often", 1 - Fraction(15380, 22100), pct("30.407"), pct
 print("\nCHAPTER 16 - the prime bet, which is a colour bet on a poker layout")
 from math import comb
 check("all three the same colour", Fraction(2 * comb(26, 3), 22100), pct("23.529"), pct("0.001"))
+# The suited version of the same bet pays on ANY suited hand, straight flushes
+# included - 1,144 of 22,100, which is 5.176%. The book briefly printed 4.959%
+# here, the flush-excluding-straight-flush share, and coverage could not catch
+# it because 4.959 is also a real asserted figure (the Pair Plus sign gap) - a
+# wrong number that collides with a right one is invisible to numeric matching.
+check("all three the same suit", Fraction(4 * comb(13, 3), 22100), pct("5.176"), pct("0.001"))
+# and the colour bet's break-even odds, quoted in Chapter 16 as "three and a quarter"
+assert abs((22100 / (2 * comb(26, 3))) - 1 - 3.25) < 0.001
 
 # ---------------------------------------------------------------------------
 print("\nCHAPTER 33 - what an intermittent glimpse recovers")
