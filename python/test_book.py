@@ -729,6 +729,17 @@ for _up in (12, 13, 14):
     check("dealer qualifies showing a %s" % threecard.RANKS[_up],
           _qual_given(_up), 1)
 
+# Chapter 36's answer to the rail: players you cannot see are nobody at all.
+# For every dealer hand, the number of neighbour hands that can be dealt
+# around it must be C(46,3) = 15,180 EXACTLY - one differing count anywhere
+# and the dealer's hand is no longer uniform and every EV in the book moves.
+# Fast mode samples; the slow run counts all 18,424.
+import removal as _rem
+_ok, _got, _want = _rem.unseen_players(sample=None if not FAST else 60)
+assert _ok and _got == 15180, (_ok, _got)
+check("neighbour hands around any dealer hand", _got, 15180)
+if FAST: print("        (sampled in fast mode; the slow run checks all 18,424)")
+
 # Chapter 37, the 10-high qualification rate
 check("10 high, dealer qualifies", _sweep["10 high"]["qualifies"],
       pct("86.43"), pct("0.01"))

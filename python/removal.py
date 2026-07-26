@@ -137,6 +137,49 @@ def colour_is_worthless():
     return out
 
 
+def unseen_players(sample=None):
+    """
+    The rail's question: are the odds better with more players or fewer?
+
+    For cards you can SEE, this module has already priced the answer. For cards
+    you cannot - the ordinary case, six strangers squeezing their hands face
+    down - the answer is that nothing moves, and this proves it by counting
+    rather than by symmetry-talk.
+
+    Fix your hand. The dealer's 18,424 possible hands come from the 49 cards
+    you cannot see. Now deal a neighbour three of those 49 face down, dealer
+    afterwards. The deal could only change your arithmetic by making some
+    dealer hands more likely than others - so count, for EVERY one of the
+    18,424, how many neighbour hands can be dealt around it. If the count
+    comes out identical for all of them, the dealer's hand is exactly as
+    uniform as it was heads-up, and every EV in this book is unchanged to the
+    last digit of the last fraction. One number per dealer hand, no algebra.
+
+    Returns (counts_all_equal, the_count, expected C(46,3)).
+    With sample=N it checks N dealer hands instead of all 18,424 (the fast
+    mode of the test suite); the full run is a few minutes of bitmask work.
+    """
+    from itertools import combinations
+    me = (50, 45, 40)                       # any fixed hand; Q-6-4-ish, irrelevant
+    unseen = [c for c in DECK if c not in me]
+    masks = [ (1 << a) | (1 << b) | (1 << c)
+              for a, b, c in combinations(unseen, 3) ]
+    want = 15180                            # C(46,3), what every count must be
+    step = 1 if not sample else max(1, len(masks) // sample)
+    equal = True
+    got = None
+    for d in masks[::step]:
+        n = 0
+        for o in masks:
+            if o & d == 0:
+                n += 1
+        got = n
+        if n != want:
+            equal = False
+            break
+    return equal, got, want
+
+
 def main():
     print("CARD REMOVAL AT Q-6-4                  exact enumeration, modelled question\n")
     print("  %-28s %11s %13s %8s" %
@@ -161,6 +204,17 @@ def main():
         print("  %-6d %11.3f%% %+16.6f %8s"
               % (k, float(qual) * 100, float(ev), "play" if ev > -1 else "fold"))
     print("\n  Three or more visible, play marginal hands. Two or fewer, fold them.")
+
+    print("\nMORE PLAYERS OR FEWER                  proven enumeration")
+    print("  Counting, for every one of the 18,424 dealer hands, the neighbour")
+    print("  hands that can be dealt around it. A few minutes of bitmasks.\n")
+    ok, got, want = unseen_players()
+    print("  every count identical : %s" % ok)
+    print("  the count             : %d  (C(46,3) = %d)" % (got, want))
+    print("  so an unseen neighbour leaves the dealer's hand exactly uniform,")
+    print("  and every figure in this book stands unchanged. Players you can")
+    print("  see are this module's other sections; players you cannot see are")
+    print("  nobody at all.")
 
     print("\nAND THE COLOUR GLIMPSE IS WORTH NOTHING exact enumeration")
     c = colour_is_worthless()
